@@ -50,8 +50,8 @@ export const MEDIA_SECTION_DATA = {
   MODEL_NOTE: "*На картинке представлена максимальная комплектация.",
   ORDER_NOTE: "*Пожалуйста, назовите модель и конфигурацию продавцу при заказе",
   COMPANY_NAME: "Gera2 ©",
-  COMPANY_OWNER: "ИП Исаков Дмитрий Иванович",
-  OWNER_UNP: "УНП 790853087",
+  COMPANY_OWNER: "ИП Исаков Евгений Дмитриевич",
+  OWNER_UNP: "УНП 791471693",
   WEB_SOLUTIONS: "Веб-сайты под ключ для вашего бизнеса",
   WEB_SOLUTIONS_LINK: "tg://resolve?domain=@vpnameonlife",
 };
