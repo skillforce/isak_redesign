@@ -67,10 +67,9 @@ const videos = MEDIA_SECTION_DATA.VIDEOS.filter((v) => v.id?.trim());
 
   .video-list {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
     margin-top: 40px;
-    width: min(50%, 720px);
-    margin-inline: auto;
   }
 
   .video-frame {
@@ -93,9 +92,9 @@ const videos = MEDIA_SECTION_DATA.VIDEOS.filter((v) => v.id?.trim());
     }
 
     .video-list {
+      grid-template-columns: 1fr;
       gap: 20px;
       margin-top: 28px;
-      width: 100%;
     }
   }
 </style>

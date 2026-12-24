@@ -32,8 +32,8 @@ const {
 
 const parsed = parseYouTubeId(videoId);
 
-// Rendered 328–569px wide (92vw on phones, ~44vw on tablets/laptops, 570px max).
-const POSTER_SIZES = "(max-width: 767px) 92vw, (max-width: 1439px) 44vw, 570px";
+// Two per row from 768px up: 92vw on phones, ~44vw on tablets/laptops, 645px max.
+const POSTER_SIZES = "(max-width: 767px) 92vw, (max-width: 1439px) 44vw, 645px";
 const posterImage = poster && {
   avif: await avifSrcset(poster, posterQuality(poster).avif),
   fallback: await webpFallback(poster, posterQuality(poster).webp),

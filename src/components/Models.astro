@@ -15,15 +15,13 @@ const [modelCount, modelPromise] = MODELS.LABEL.split(". ");
 <section class="models" id="models" aria-labelledby="models-title">
   <div class="container">
     <p class="section-kicker">
-      <Sticker tone="acid" icon="arrow">{modelCount}</Sticker>
+      <Sticker tone="acid">{modelCount}</Sticker>
       <span>{modelPromise}</span>
     </p>
     <header class="models-head">
       <h2 class="display-heading models-title" id="models-title">
         <span class="heading-line">{MODELS.TITLE[0]}</span>{" "}
-        <Sticker tone="ink" size="heading" icon="arrow"
-          >{MODELS.TITLE[1]}</Sticker
-        >
+        <Sticker tone="ink" size="heading">{MODELS.TITLE[1]}</Sticker>
       </h2>
       <p class="models-note"><BrandText text={MODELS.NOTE} /></p>
     </header>
