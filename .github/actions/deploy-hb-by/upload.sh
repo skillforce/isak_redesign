@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Uploads dist/ to the host.
 # Pages go last, so they never point to files that are not there yet.
-# Nothing is deleted: the host keeps files that are not in the build.
+# Nothing is deleted here, see cleanup.sh.
 set -euo pipefail
 
 if [ -z "$LFTP_PASSWORD" ]; then
