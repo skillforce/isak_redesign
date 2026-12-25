@@ -50,3 +50,12 @@ runs:
         SITE_DIR: ${{ inputs.directory }}
         LFTP_PASSWORD: ${{ inputs.password }}
       run: '"$GITHUB_ACTION_PATH/compare.sh"'
+
+    - name: Delete files unused for a week
+      shell: bash
+      env:
+        FTP_HOST: ${{ inputs.host }}
+        FTP_USER: ${{ inputs.user }}
+        SITE_DIR: ${{ inputs.directory }}
+        LFTP_PASSWORD: ${{ inputs.password }}
+      run: '"$GITHUB_ACTION_PATH/cleanup.sh"'
