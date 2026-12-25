@@ -1,0 +1,52 @@
+name: Deploy to HB.BY
+description: Builds the site and uploads it to the hosting over encrypted FTP
+
+inputs:
+  directory:
+    description: Folder of the site on the hosting
+    required: true
+  password:
+    description: Password of the FTP user
+    required: true
+  user:
+    description: FTP user, it sees only the folder with the sites
+    default: u25392-6159_deploy
+  host:
+    description: Name in the certificate of the server
+    default: by5000.hb.by
+  ip:
+    description: Address of the server
+    default: 176.60.210.120
+
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/setup
+
+    - run: pnpm build
+      shell: bash
+
+    - name: Prepare lftp
+      shell: bash
+      env:
+        FTP_HOST: ${{ inputs.host }}
+        FTP_IP: ${{ inputs.ip }}
+      run: '"$GITHUB_ACTION_PATH/prepare.sh"'
+
+    - name: Upload
+      shell: bash
+      env:
+        FTP_HOST: ${{ inputs.host }}
+        FTP_USER: ${{ inputs.user }}
+        SITE_DIR: ${{ inputs.directory }}
+        LFTP_PASSWORD: ${{ inputs.password }}
+      run: '"$GITHUB_ACTION_PATH/upload.sh"'
+
+    - name: Compare the host with the build
+      shell: bash
+      env:
+        FTP_HOST: ${{ inputs.host }}
+        FTP_USER: ${{ inputs.user }}
+        SITE_DIR: ${{ inputs.directory }}
+        LFTP_PASSWORD: ${{ inputs.password }}
+      run: '"$GITHUB_ACTION_PATH/compare.sh"'
