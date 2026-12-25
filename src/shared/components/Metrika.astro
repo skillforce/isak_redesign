@@ -2,7 +2,8 @@
 /**
  * Yandex Metrika: visits plus three goals (phone, messenger, booking), which
  * must exist in the counter as "JavaScript event" goals. Loaded once the page
- * is idle and only on the real domain, so previews do not pollute statistics.
+ * is idle and only on the real domain, so dev copies do not pollute
+ * statistics. No <noscript> pixel: it would count visits on every domain.
  */
 ---
 
@@ -25,7 +26,7 @@
       return "booking";
   }
 
-  if (/(^|\.)gera2\.by$/.test(location.hostname)) {
+  if (/^(www\.)?gera2\.by$/.test(location.hostname)) {
     // Calls queue up here until the counter script arrives.
     const ym: Ym = (...args) => void (ym.a ??= []).push(args);
     ym.l = Date.now();
@@ -55,10 +56,3 @@
     else window.addEventListener("load", whenIdle, { once: true });
   }
 </script>
-<noscript
-  ><img
-    src="https://mc.yandex.ru/watch/115660443"
-    style="position:absolute;left:-9999px"
-    alt=""
-  /></noscript
->
